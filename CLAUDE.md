@@ -67,7 +67,7 @@ src/
 
 ### Conventions
 - Radio de tarjetas: 28px. Sin sombras salvo en la ventana de BuildReveal y en las tarjetas del carrusel de Trabajos (utilidad `card-lift`: sombra suave + escala 1 % al hover, como apple.com/store).
-- Proyectos con `url` en `Portfolio.tsx`: la tarjeta entera es enlace (nueva pestaña) y muestra el botón redondo «›».
+- Proyectos con `url` en `Portfolio.tsx`: la tarjeta entera es enlace (nueva pestaña), sin botón ni icono indicador.
 - Movimiento solo en: carga del Hero, scroll de BuildReveal y respuesta a acciones (menú, carrusel, formulario). **No** añadir `whileInView` a cada sección.
 - Toda animación debe respetar `prefers-reduced-motion` (MotionConfig + CSS + hook en BuildReveal).
 - Controles táctiles de al menos 44×44px; foco visible global con `:focus-visible`.
@@ -79,6 +79,6 @@ src/
 - **SEO**: Metadata configurada en `layout.tsx`, lang="es"
 - **Responsive**: Mobile-first con breakpoints `sm:`, `md:`, `lg:`
 - **No hay backend**: el formulario de contacto valida y abre un `mailto:` con el mensaje
-- **Pendiente**: páginas legales (privacidad, aviso legal) enlazadas desde el footer con `#`
+- **Páginas legales desactivadas**: privacidad y aviso legal están hechas pero fuera de la web, en `src/app/_legal-desactivado/` (las carpetas con `_` no generan ruta). Datos del titular en `src/lib/legal.ts`, plantilla en `src/components/LegalPage.tsx`. Para reactivarlas: mover las carpetas a `src/app/`, volver a enlazarlas en el footer y en el texto bajo el botón del formulario de contacto
 - El diseño anterior (estilo terminal) está en el historial de git, commit `c6a03c6`
 - Antes de usar un icono de Lucide, verificar que existe en la versión instalada

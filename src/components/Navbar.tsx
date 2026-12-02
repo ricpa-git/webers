@@ -4,12 +4,13 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
+import Link from "next/link";
 
 const navLinks = [
-  { href: "#servicios", label: "Servicios" },
-  { href: "#portfolio", label: "Trabajos" },
-  { href: "#nosotros", label: "Nosotros" },
-  { href: "#contacto", label: "Contacto" },
+  { href: "/#servicios", label: "Servicios" },
+  { href: "/#portfolio", label: "Trabajos" },
+  { href: "/#nosotros", label: "Nosotros" },
+  { href: "/#contacto", label: "Contacto" },
 ];
 
 function ThemeToggle() {
@@ -66,35 +67,35 @@ export default function Navbar() {
         } ${scrolled && !isOpen ? "shadow-[0_1px_0_var(--color-border)]" : ""}`}
       >
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8 h-12 flex items-center justify-between">
-          <a
-            href="#inicio"
+          <Link
+            href="/#inicio"
             onClick={() => setIsOpen(false)}
             className="text-[19px] font-semibold tracking-[-0.02em] text-text"
           >
             Webers
-          </a>
+          </Link>
 
           <ul className="hidden md:flex items-center gap-9">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   className="text-[14px] text-text-muted hover:text-text transition-colors duration-200"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <a
-              href="#contacto"
+            <Link
+              href="/#contacto"
               className="hidden md:inline-flex items-center h-8 px-4 rounded-full bg-button text-white text-[14px] hover:bg-button-hover transition-colors"
             >
               Hablemos
-            </a>
+            </Link>
             <button
               type="button"
               onClick={() => setIsOpen((v) => !v)}
@@ -127,13 +128,13 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: 0.04 * i, ease: [0.28, 0.11, 0.32, 1] }}
                 >
-                  <a
+                  <Link
                     href={link.href}
                     onClick={() => setIsOpen(false)}
                     className="block py-2 text-[28px] font-semibold tracking-[-0.02em] text-text"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
             </ul>

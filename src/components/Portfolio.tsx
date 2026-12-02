@@ -33,11 +33,11 @@ const projects: Project[] = [
     stack: ["WordPress", "Diseño a medida"],
     canvas: "linear-gradient(160deg, #b8ac9c 0%, #736a60 100%)",
     ink: "#f2eee8",
-    url: "https://webersdev.com/",
+    url: "https://pgbarberia.com/",
     image: { src: "/proyectos/pablo-gordo-barberia.png", position: "50% 45%", zoom: 1.5 },
   },
   {
-    title: "Portfolio de Ricardo",
+    title: "Portfolio Curricular",
     category: "Portfolio interactivo",
     description: "Una escena 3D de escritorio con una terminal para explorar experiencia y proyectos.",
     stack: ["Astro", "React", "WebGL"],
@@ -47,36 +47,14 @@ const projects: Project[] = [
     image: { src: "/proyectos/portfolio-ricardo.jpg", position: "50% 55%", zoom: 1.35 },
   },
   {
-    title: "UrbanStudio",
-    category: "Portfolio",
-    description: "Estudio de arquitectura con galería inmersiva y escenas 3D.",
-    stack: ["Three.js", "GSAP", "Tailwind"],
-    canvas: "linear-gradient(160deg, #5b5b60 0%, #26262a 100%)",
-    ink: "#e2e2e6",
-  },
-  {
-    title: "FitTrack Pro",
-    category: "App web",
-    description: "Planes de entrenamiento personalizados y conexión con wearables.",
-    stack: ["React", "Firebase", "PWA"],
-    canvas: "linear-gradient(160deg, #f08a3c 0%, #c2452f 100%)",
-    ink: "#ffe3cf",
-  },
-  {
-    title: "NomadBooking",
-    category: "Plataforma de reservas",
-    description: "Reservas de coworking con mapa interactivo y pago online.",
-    stack: ["Next.js", "Mapbox", "Prisma"],
-    canvas: "linear-gradient(160deg, #3aa6c9 0%, #1b6487 100%)",
-    ink: "#d3f1fb",
-  },
-  {
-    title: "Artisan Blog",
-    category: "Blog y CMS",
-    description: "Editor visual, SEO automático y newsletter integrada.",
-    stack: ["Astro", "MDX", "Tailwind"],
-    canvas: "linear-gradient(160deg, #a2569b 0%, #5e2a63 100%)",
-    ink: "#f6dcf3",
+    title: "Portfolio Artístico",
+    category: "Portfolio interactivo",
+    description: "Galería artística con animaciones y efectos visuales.",
+    stack: ["Astro", "React", "Tailwind"],
+    canvas: "linear-gradient(160deg, #d0b49f 0%, #5a4a3e 100%)",
+    ink: "#f3e6dc",
+    url: "https://95trasher.vercel.app/",
+    image: { src: "/proyectos/95trasher.png", position: "50% 100%", zoom: 1 },
   },
 ];
 
@@ -176,26 +154,18 @@ export default function Portfolio() {
         {projects.map((p) => {
           const content = (
             <>
-              <div className="p-8 pb-7">
+              {/* flex-1 + mt-auto: la línea del stack queda alineada en todas las tarjetas aunque el título ocupe 2 líneas */}
+              <div className="p-8 pb-7 flex-1 flex flex-col">
                 <p className="text-[14px] text-text-muted">{p.category}</p>
                 <h3 className="type-title text-text mt-1.5">{p.title}</h3>
                 <p className="text-[17px] text-text-muted mt-3 min-h-[3lh]">{p.description}</p>
-                <p className="text-[14px] text-text-muted mt-4">{p.stack.join(", ")}</p>
+                <p className="text-[14px] text-text-muted mt-auto pt-4">{p.stack.join(", ")}</p>
               </div>
               <div className="relative h-[15rem] mt-auto">
                 {p.image ? (
                   <ShotPreview canvas={p.canvas} image={p.image} alt={`Portada de la web ${p.title}`} />
                 ) : (
                   <ScreenPreview canvas={p.canvas} ink={p.ink} />
-                )}
-                {p.url && (
-                  // Indicador visual; el enlace es toda la tarjeta
-                  <span
-                    aria-hidden
-                    className="absolute right-5 bottom-5 w-9 h-9 rounded-full bg-white/85 text-[#1d1d1f] flex items-center justify-center backdrop-blur-sm"
-                  >
-                    <ChevronRight className="w-5 h-5" strokeWidth={2.25} />
-                  </span>
                 )}
               </div>
             </>
@@ -204,7 +174,11 @@ export default function Portfolio() {
             "card-lift h-full rounded-[28px] bg-tile-alt overflow-hidden flex flex-col";
 
           return (
-            <li key={p.title} className="snap-start shrink-0 w-[min(82vw,22rem)] sm:w-[23rem]">
+            // En lg las tres tarjetas caben en el contenedor: se reparten el ancho y no hay scroll
+            <li
+              key={p.title}
+              className="snap-start shrink-0 w-[min(82vw,22rem)] sm:w-[23rem] lg:w-auto lg:flex-1 lg:min-w-0"
+            >
               {p.url ? (
                 <a
                   href={p.url}
@@ -223,7 +197,7 @@ export default function Portfolio() {
         })}
       </ul>
 
-      <div className="mx-auto max-w-[1120px] px-5 sm:px-8 mt-6 flex justify-end gap-3">
+      <div className="mx-auto max-w-[1120px] px-5 sm:px-8 mt-6 flex justify-end gap-3 lg:hidden">
         <button
           type="button"
           onClick={() => scrollByCard(-1)}

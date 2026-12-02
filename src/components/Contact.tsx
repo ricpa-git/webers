@@ -241,7 +241,7 @@ export default function Contact() {
                   />
 
                   <div className="pt-4 flex flex-col sm:flex-row sm:items-center gap-4">
-                    <button type="submit" className={primaryButton}>
+                    <button type="submit" className={`${primaryButton} shrink-0 whitespace-nowrap`}>
                       Enviar mensaje
                     </button>
                     <p className="text-[14px] text-text-muted">
@@ -273,19 +273,22 @@ export default function Contact() {
                 </dd>
               </div>
               <div>
-                <dt className="text-[14px] text-text-muted">Horario</dt>
-                <dd className="mt-1 text-[17px] text-text">Lunes a viernes, de 9:00 a 18:00</dd>
+                <dt className="text-[14px] text-text-muted">Disponibilidad</dt>
+                <dd className="mt-1 text-[17px] text-text">
+                  <span className="block">Entre semana, desde las 19:30</span>
+                  <span className="block">Fines de semana, todo el día</span>
+                </dd>
               </div>
               <div>
-                <dt className="text-[14px] text-text-muted">Estudio</dt>
-                <dd className="mt-1 text-[17px] text-text">Madrid, España</dd>
+                <dt className="text-[14px] text-text-muted">Dónde</dt>
+                <dd className="mt-1 text-[17px] text-text">Madrid, en remoto</dd>
               </div>
             </dl>
 
             <div className="mt-10 lg:mt-auto pt-6 border-t border-border">
               <p className="text-[17px] font-semibold text-text">¿Es urgente?</p>
               <p className="text-[15px] text-text-muted mt-1">
-                Llámanos en horario de oficina y lo vemos en el momento.
+                Escríbenos con «Urgente» en el asunto y te llamamos en cuanto podamos, normalmente esa misma tarde.
               </p>
             </div>
           </aside>

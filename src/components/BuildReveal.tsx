@@ -12,8 +12,8 @@ import { motion, useScroll, useTransform, type MotionValue } from "framer-motion
 
 const PROJECT = {
   name: "Pablo Gordo Barbería",
-  url: "https://webersdev.com/",
-  domain: "webersdev.com",
+  url: "https://pgbarberia.com/",
+  domain: "pgbarberia.com",
   screenshot: "/proyectos/pablo-gordo-barberia.png",
 };
 
